@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What&#039;s new — SivCode 2.2.8</title>
+  <meta name="description" content="What changed in SivCode 2.2.8 on December 28, 2026: the warm obsidian and ember skin, the usage reset panel, reset pipeline hardening, auto-continue hardening and brand fixes.">
+  <meta name="theme-color" content="#0b0908">
+  <meta property="og:title" content="What&#039;s new — SivCode 2.2.8">
+  <meta property="og:description" content="What changed in SivCode 2.2.8 on December 28, 2026: the warm obsidian and ember skin, the usage reset panel, reset pipeline hardening, auto-continue hardening and brand fixes.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="SivCode home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#1c1410" stroke="#f0a468" stroke-width="2"/>
+        <rect x="7" y="9" width="8" height="11" fill="#e27618"/>
+        <rect x="17" y="9" width="8" height="11" fill="#e27618"/>
+        <rect x="7" y="9" width="8" height="3.5" fill="#ffd9b4"/>
+        <rect x="17" y="9" width="8" height="3.5" fill="#ffd9b4"/>
+        <rect x="11" y="23" width="10" height="2.5" fill="#f0a468"/>
+      </svg>
+      <span>SivCode</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+              <a href="index.html">Overview</a>
+              <a href="index.html#features">Features</a>
+              <a href="screenshots.html">Screenshots</a>
+              <a href="changelog.html" aria-current="page">What&#039;s new</a>
+              <a href="download.html">Download</a>
+          </nav>
+    <a class="btn btn-small header-cta" href="download.html">Download <span class="btn-meta">2.2.8</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">What's new</p>
+    <h1>December 28, 2026 rebuild.</h1>
+    <p class="lede">A polish and hardening rebuild of SivCode 2.2.8: the skin, the live reset panel, the reset pipeline, auto-continue and brand fixes. Version stays 2.2.8.</p>
+  </div>
+</section>
+
+<section class="section" aria-label="Changelog">
+  <div class="wrap">
+          <div class="release">
+        <div class="release-head">
+          <h2>SivCode 2.2.8 — rebuild</h2>
+          <span class="release-date">December 28, 2026</span>
+        </div>
+        <ul class="release-list">
+                      <li>
+              <h3>Warm obsidian + ember skin</h3>
+              <p>Full inline stylesheet (62,185 bytes, 13 sections) covering dark and light tokens, shell and titlebar, tabs, new-session hero and wordmark, composer, home/search rows, projects aside, usage-reset pill, dialogs and menus, command palette, scrollbars, markdown, splash and motion preferences.</p>
+            </li>
+                      <li>
+              <h3>Usage reset panel</h3>
+              <p>Settings → General now renders a live panel: state badge (Checking, Unavailable, Resetting, Success, Failed, Idle), detail line, last reset, route and method, next retry countdown, failure count, note and a Reset now button.</p>
+            </li>
+                      <li>
+              <h3>New status bridge</h3>
+              <p>Preload exposes getUsageResetStatus() backed by the sivcode-usage-reset:status IPC channel. The main process returns a sanitized snapshot of reset status and network shield state, including nextAttemptAt computed from a 10–50 minute backoff.</p>
+            </li>
+                      <li>
+              <h3>Reset script hardening</h3>
+              <p>Cloudflare WARP is forced into full-tunnel mode (MASQUE); local proxy-mode fallbacks are removed and tunnel drift is re-asserted. Inherited proxy variables are cleared, competing reset scripts are waited on (90 s at startup, 60 s before WARP, 20 s per rotation), and the tunnel route is re-traced to reject flapping IPs.</p>
+            </li>
+                      <li>
+              <h3>Auto-continue hardening</h3>
+              <p>Resume only from an empty draft, dedupe per session (cap 64), match the failure fingerprint, retry up to three times at 1.2 s and 3 s with revalidation, then clear stale state.</p>
+            </li>
+                      <li>
+              <h3>Brand fixes</h3>
+              <p>The pin-board canvas spells SIVCODE (previously FOCUSCODE); the wordmark v glyph was simplified to match the installer artwork.</p>
+            </li>
+                      <li>
+              <h3>Preload cleanup</h3>
+              <p>Preload script rewritten from 10.3 KB obfuscated to 1.9 KB readable; the public API is unchanged apart from getUsageResetStatus().</p>
+            </li>
+                      <li>
+              <h3>Installer and release verification</h3>
+              <p>Installer rebuilt and checked end to end: GUI flow, silent install, silent uninstall, payload hashes and registry/shortcut targets. Release size 1,656,347,627 bytes.</p>
+            </li>
+                  </ul>
+        <div class="note">
+          <p><strong>Not a version bump.</strong> Already present in the December 23 build: the OpenCode 2.2.8 desktop core, the base usage-reset and auto-continue controls, and the network shield. December 28 is a polish and hardening rebuild of 2.2.8, not a version bump.</p>
+          <ul>
+                          <li>OpenCode 2.2.8 desktop core and session workspace</li>
+                          <li>Base usage reset and auto-continue controls</li>
+                          <li>Network shield state files and route rotation</li>
+                      </ul>
+        </div>
+      </div>
+    
+    <div class="actions actions-spaced">
+      <a class="btn" href="https://github.com/Sivxy12211/sivcode-site/releases/download/v2.2.8/SivCode-Setup-2.2.8.exe">Download SivCode 2.2.8 <span class="btn-meta">1.54 GiB</span></a>
+      <a class="btn btn-ghost" href="download.html">Checksum &amp; install steps</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">SivCode <span>v2.2.8</span></p>
+      <p class="footer-note">Built on the OpenCode 2.2.8 desktop core. Windows 10/11, 64-bit.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Overview</a>
+      <a href="index.html#features">Features</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="changelog.html">What's new</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <p class="footer-meta"><code>SHA-256 87b2814470f1461fddb0e5ebbf3c58a9670aa1ff91c3f9ab0a3dc43df3cb442e</code></p>
+  </div>
+</footer>
+</body>
+</html>
